@@ -16,3 +16,7 @@ SessionLocal = async_sessionmaker(
 # Base class for database models
 class Base(DeclarativeBase):
     pass
+
+async def get_db():
+    async with SessionLocal() as session:
+        yield session
