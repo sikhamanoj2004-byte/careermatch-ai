@@ -4,13 +4,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.database import engine, Base, get_db
 from backend import models
-from backend.schemas import UserCreate,UserUpdate
+from backend.schemas import UserCreate, UserUpdate, UserSkillCreate
 from backend.security import (
     hash_password,
     verify_password,
     create_access_token
 )
 from backend.auth import get_current_user
+from backend.skill_utils import normalize_skill
 app = FastAPI()
 
 @app.on_event("startup")
@@ -25,7 +26,188 @@ def home():
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+@app.get("/skills")
+async def get_available_skills(
+    db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(
+        select(models.Skill).order_by(models.Skill.skill_name)
+    )
 
+    skills = result.scalars().all()
+
+    return [
+        {
+            "skill_id": skill.skill_id,
+            "skill_name": skill.skill_name,
+            "category": skill.category
+        }
+        for skill in skills
+    ]
+@app.put("/my-skills/{skill_id}")
+async def update_user_skill(
+    skill_id: int,
+    skill_data: UserSkillCreate,
+    current_user: models.User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    # Validate proficiency
+    proficiency = skill_data.proficiency.strip().capitalize()
+
+    if proficiency not in ["Beginner", "Intermediate", "Advanced"]:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid proficiency level"
+        )
+
+    # Find the user's existing skill
+    result = await db.execute(
+        select(models.UserSkill).where(
+            models.UserSkill.skill_id == skill_id,
+            models.UserSkill.user_id == current_user.user_id
+        )
+    )
+
+    user_skill = result.scalar_one_or_none()
+
+    if not user_skill:
+        raise HTTPException(
+            status_code=404,
+            detail="Skill not found in your profile"
+        )
+
+    # Update proficiency
+    user_skill.proficiency = proficiency
+
+    await db.commit()
+    await db.refresh(user_skill)
+
+    return {
+        "message": "Skill proficiency updated successfully",
+        "skill_id": skill_id,
+        "proficiency": user_skill.proficiency
+    }
+@app.delete("/my-skills/{skill_id}")
+async def delete_user_skill(
+    skill_id: int,
+    current_user: models.User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    # Find the skill belonging to the logged-in user
+    result = await db.execute(
+        select(models.UserSkill).where(
+            models.UserSkill.skill_id == skill_id,
+            models.UserSkill.user_id == current_user.user_id
+        )
+    )
+
+    user_skill = result.scalar_one_or_none()
+
+    if not user_skill:
+        raise HTTPException(
+            status_code=404,
+            detail="Skill not found in your profile"
+        )
+
+    # Remove the user's skill association
+    await db.delete(user_skill)
+    await db.commit()
+
+    return {
+        "message": "Skill removed successfully",
+        "skill_id": skill_id
+    }
+@app.post("/my-skills")
+async def add_user_skill(
+    skill_data: UserSkillCreate,
+    current_user: models.User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    # Normalize the skill name
+    skill_name = normalize_skill(skill_data.skill_name)
+
+    # Validate proficiency
+    proficiency = skill_data.proficiency.strip().capitalize()
+
+    if proficiency not in ["Beginner", "Intermediate", "Advanced"]:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid proficiency level"
+        )
+
+    # Find the skill in the Skills table
+    result = await db.execute(
+        select(models.Skill).where(
+            models.Skill.skill_name == skill_name
+        )
+    )
+    skill = result.scalar_one_or_none()
+
+    if not skill:
+        raise HTTPException(
+            status_code=404,
+            detail="Skill not found"
+        )
+
+    # Check whether the user already has this skill
+    result = await db.execute(
+        select(models.UserSkill).where(
+            models.UserSkill.user_id == current_user.user_id,
+            models.UserSkill.skill_id == skill.skill_id
+        )
+    )
+    existing_skill = result.scalar_one_or_none()
+
+    if existing_skill:
+        raise HTTPException(
+            status_code=409,
+            detail="You have already added this skill"
+        )
+
+    # Save the user's skill
+    new_user_skill = models.UserSkill(
+        user_id=current_user.user_id,
+        skill_id=skill.skill_id,
+        proficiency=proficiency
+    )
+
+    db.add(new_user_skill)
+    await db.commit()
+    await db.refresh(new_user_skill)
+
+    return {
+        "message": "Skill added successfully",
+        "skill_name": skill.skill_name,
+        "category": skill.category,
+        "proficiency": new_user_skill.proficiency
+    }
+@app.get("/my-skills")
+async def get_my_skills(
+    current_user: models.User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(
+        select(models.UserSkill, models.Skill)
+        .join(
+            models.Skill,
+            models.UserSkill.skill_id == models.Skill.skill_id
+        )
+        .where(
+            models.UserSkill.user_id == current_user.user_id
+        )
+    )
+
+    user_skills = result.all()
+
+    return [
+        {
+            "skill_id": skill.skill_id,
+            "skill_name": skill.skill_name,
+            "category": skill.category,
+            "proficiency": user_skill.proficiency
+        }
+        for user_skill, skill in user_skills
+    ]
 @app.post("/register")
 async def register_user(
     user: UserCreate,

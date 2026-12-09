@@ -16,3 +16,9 @@ class UserUpdate(BaseModel):
     education: str | None = None
     experience_level: str | None = None
     career_interest: str | None = None
+
+
+
+class UserSkillCreate(BaseModel):
+    skill_name: str = Field(min_length=1, max_length=100)
+    proficiency: str = "Beginner"    
