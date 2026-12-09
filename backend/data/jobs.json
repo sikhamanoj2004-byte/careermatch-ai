@@ -1,0 +1,376 @@
+
+[
+  {
+    "title": "Python Developer",
+    "category": "Backend Development",
+    "description": "Develop backend applications and APIs using Python.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "FastAPI", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "Git", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Frontend Developer",
+    "category": "Frontend Development",
+    "description": "Build responsive and interactive user interfaces.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "HTML", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "CSS", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "React", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Backend Developer",
+    "category": "Backend Development",
+    "description": "Create server-side applications and manage databases.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "REST API", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "FastAPI", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Full Stack Developer",
+    "category": "Full Stack Development",
+    "description": "Develop complete web applications using frontend and backend technologies.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "HTML", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "CSS", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "React", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Node.js", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "MongoDB", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Data Analyst",
+    "category": "Data Analysis",
+    "description": "Analyze datasets and prepare reports to support business decisions.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Excel", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "Pandas", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "Power BI", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Java Developer",
+    "category": "Software Development",
+    "description": "Develop and maintain software applications using Java.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Java", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "Git", "requirement_type": "Preferred", "importance": 1},
+      {"skill_name": "MySQL", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Software Engineer Intern",
+    "category": "Software Development",
+    "description": "Assist development teams in building and testing software applications.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "Java", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "C++", "requirement_type": "Preferred", "importance": 1},
+      {"skill_name": "Git", "requirement_type": "Required", "importance": 2}
+    ]
+  },
+  {
+    "title": "React Developer",
+    "category": "Frontend Development",
+    "description": "Build reusable web components and frontend applications using React.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "React", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "HTML", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "CSS", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "TypeScript", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Python Web Developer",
+    "category": "Backend Development",
+    "description": "Build web applications and backend services using Python frameworks.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Django", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "HTML", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Junior Data Analyst",
+    "category": "Data Analysis",
+    "description": "Clean data, identify patterns and create basic analytical reports.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "Excel", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Python", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "NumPy", "requirement_type": "Preferred", "importance": 1}
+
+    ]
+  },
+    {
+    "title": "Node.js Developer",
+    "category": "Backend Development",
+    "description": "Develop scalable server-side applications using Node.js.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Node.js", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "REST API", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "MongoDB", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "UI Developer",
+    "category": "Frontend Development",
+    "description": "Create user-friendly and responsive website interfaces.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "HTML", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "CSS", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "Bootstrap", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Junior Java Programmer",
+    "category": "Software Development",
+    "description": "Write and maintain Java programs for business applications.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "Java", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "MySQL", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "Git", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Data Science Intern",
+    "category": "Data Analysis",
+    "description": "Support data science projects through data preparation and analysis.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Pandas", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "NumPy", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "SQL", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Full Stack Web Developer",
+    "category": "Full Stack Development",
+    "description": "Design and develop frontend and backend features for web applications.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "HTML", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "CSS", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "React", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "Node.js", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "MongoDB", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Python Automation Developer",
+    "category": "Software Development",
+    "description": "Create automation scripts to simplify repetitive tasks using Python.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Linux", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "Git", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "SQL", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Database Developer",
+    "category": "Database Development",
+    "description": "Design database structures and write queries for application systems.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "MySQL", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "PostgreSQL", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "Python", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Business Intelligence Analyst",
+    "category": "Data Analysis",
+    "description": "Transform business data into dashboards and useful reports.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Excel", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Power BI", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Python", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "React Frontend Intern",
+    "category": "Frontend Development",
+    "description": "Assist in building frontend components and responsive web pages.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "HTML", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "CSS", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "React", "requirement_type": "Preferred", "importance": 3},
+      {"skill_name": "GitHub", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Python API Developer",
+    "category": "Backend Development",
+    "description": "Build and maintain RESTful APIs using Python backend frameworks.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "FastAPI", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "REST API", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQLite", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "Git", "requirement_type": "Preferred", "importance": 1}
+    ]
+  }
+  ,
+  {
+    "title": "Django Developer",
+    "category": "Backend Development",
+    "description": "Develop secure and maintainable web applications using Django.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Django", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "HTML", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Java Software Engineer Intern",
+    "category": "Software Development",
+    "description": "Work with developers to build and test Java-based applications.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "Java", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Git", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "SQL", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "MySQL", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Data Visualization Analyst",
+    "category": "Data Analysis",
+    "description": "Create visual reports and dashboards to communicate data insights.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "Excel", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Power BI", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 2}
+    ]
+  },
+  {
+    "title": "Junior Full Stack Developer",
+    "category": "Full Stack Development",
+    "description": "Develop and maintain complete web application features.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "HTML", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "CSS", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "React", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "FastAPI", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Flask Developer",
+    "category": "Backend Development",
+    "description": "Build lightweight backend applications and APIs using Flask.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Flask", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "REST API", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "SQLite", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "C++ Developer Intern",
+    "category": "Software Development",
+    "description": "Assist in developing and debugging applications using C++.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "C++", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Git", "requirement_type": "Preferred", "importance": 1},
+      {"skill_name": "Java", "requirement_type": "Preferred", "importance": 1},
+      {"skill_name": "SQL", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Junior Database Analyst",
+    "category": "Database Development",
+    "description": "Maintain databases, prepare queries and support data operations.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "PostgreSQL", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "MySQL", "requirement_type": "Preferred", "importance": 2},
+      {"skill_name": "Python", "requirement_type": "Preferred", "importance": 1}
+    ]
+  },
+  {
+    "title": "Frontend Web Developer Intern",
+    "category": "Frontend Development",
+    "description": "Assist in creating responsive web pages and improving website interfaces.",
+    "experience_level": "Fresher",
+    "skills": [
+      {"skill_name": "HTML", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "CSS", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "JavaScript", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "Tailwind CSS", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Junior Python Data Analyst",
+    "category": "Data Analysis",
+    "description": "Use Python libraries to clean, process and analyze datasets.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Pandas", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "NumPy", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "SQL", "requirement_type": "Preferred", "importance": 2}
+    ]
+  },
+  {
+    "title": "Software Engineer",
+    "category": "Software Development",
+    "description": "Design, develop and maintain software solutions using programming languages and development tools.",
+    "experience_level": "Entry Level",
+    "skills": [
+      {"skill_name": "Java", "requirement_type": "Required", "importance": 3},
+      {"skill_name": "Python", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "SQL", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "Git", "requirement_type": "Required", "importance": 2},
+      {"skill_name": "C++", "requirement_type": "Preferred", "importance": 1}
+    ]
+  }
+]
+

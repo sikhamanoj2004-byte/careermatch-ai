@@ -4,7 +4,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.database import engine, Base, get_db
 from backend import models
-from backend.schemas import UserCreate, UserUpdate, UserSkillCreate
+from backend.schemas import (
+    UserCreate,
+    UserUpdate,
+    UserSkillCreate,
+    JobResponse
+)
 from backend.security import (
     hash_password,
     verify_password,
@@ -26,6 +31,96 @@ def home():
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+@app.get("/jobs", response_model=list[JobResponse])
+async def get_all_jobs(
+    db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(
+        select(models.Job).order_by(models.Job.job_id)
+    )
+
+    jobs = result.scalars().all()
+
+    job_list = []
+
+    for job in jobs:
+        skill_result = await db.execute(
+            select(models.JobSkill, models.Skill)
+            .join(
+                models.Skill,
+                models.JobSkill.skill_id == models.Skill.skill_id
+            )
+            .where(models.JobSkill.job_id == job.job_id)
+        )
+
+        job_skills = skill_result.all()
+
+        job_list.append({
+            "job_id": job.job_id,
+            "title": job.title,
+            "category": job.category,
+            "description": job.description,
+            "experience_level": job.experience_level,
+            "skills": [
+                {
+                    "skill_name": skill.skill_name,
+                    "category": skill.category,
+                    "requirement_type": job_skill.requirement_type,
+                    "importance": job_skill.importance
+                }
+                for job_skill, skill in job_skills
+            ]
+        })
+
+    return job_list
+
+
+@app.get("/jobs/{job_id}", response_model=JobResponse)
+async def get_job_by_id(
+    job_id: int,
+    db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(
+        select(models.Job).where(models.Job.job_id == job_id)
+    )
+
+    job = result.scalar_one_or_none()
+
+    if not job:
+        raise HTTPException(
+            status_code=404,
+            detail="Job not found"
+        )
+
+    skill_result = await db.execute(
+        select(models.JobSkill, models.Skill)
+        .join(
+            models.Skill,
+            models.JobSkill.skill_id == models.Skill.skill_id
+        )
+        .where(models.JobSkill.job_id == job_id)
+    )
+
+    job_skills = skill_result.all()
+
+    return {
+        "job_id": job.job_id,
+        "title": job.title,
+        "category": job.category,
+        "description": job.description,
+        "experience_level": job.experience_level,
+        "skills": [
+            {
+                "skill_name": skill.skill_name,
+                "category": skill.category,
+                "requirement_type": job_skill.requirement_type,
+                "importance": job_skill.importance
+            }
+            for job_skill, skill in job_skills
+        ]
+    }
+
 @app.get("/skills")
 async def get_available_skills(
     db: AsyncSession = Depends(get_db)

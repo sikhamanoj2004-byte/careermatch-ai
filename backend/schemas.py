@@ -21,4 +21,22 @@ class UserUpdate(BaseModel):
 
 class UserSkillCreate(BaseModel):
     skill_name: str = Field(min_length=1, max_length=100)
-    proficiency: str = "Beginner"    
+    proficiency: str = "Beginner"   
+
+
+# Job skill response
+class JobSkillResponse(BaseModel):
+    skill_name: str
+    category: str
+    requirement_type: str
+    importance: int
+
+
+# Job response
+class JobResponse(BaseModel):
+    job_id: int
+    title: str
+    category: str
+    description: str
+    experience_level: str
+    skills: list[JobSkillResponse]

@@ -64,3 +64,50 @@ class UserSkill(Base):
     proficiency: Mapped[str] = mapped_column(
         String(20), nullable=False, default="Beginner"
     )
+# Jobs table
+class Job(Base):
+    __tablename__ = "jobs"
+
+    job_id: Mapped[int] = mapped_column(
+        Integer, primary_key=True, index=True
+    )
+
+    title: Mapped[str] = mapped_column(
+        String(150), nullable=False
+    )
+
+    category: Mapped[str] = mapped_column(
+        String(100), nullable=False
+    )
+
+    description: Mapped[str] = mapped_column(
+        String(1000), nullable=False
+    )
+
+    experience_level: Mapped[str] = mapped_column(
+        String(100), nullable=False
+    )  
+
+# JobSkills table
+class JobSkill(Base):
+    __tablename__ = "job_skills"
+
+    job_skill_id: Mapped[int] = mapped_column(
+        Integer, primary_key=True, index=True
+    )
+
+    job_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("jobs.job_id"), nullable=False
+    )
+
+    skill_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("skills.skill_id"), nullable=False
+    )
+
+    requirement_type: Mapped[str] = mapped_column(
+        String(20), nullable=False
+    )
+
+    importance: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1
+    )      
