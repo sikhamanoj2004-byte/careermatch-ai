@@ -17,6 +17,7 @@ from backend.security import (
 )
 from backend.auth import get_current_user
 from backend.skill_utils import normalize_skill
+from backend.app.services.recommendation import generate_recommendations
 app = FastAPI()
 
 @app.on_event("startup")
@@ -417,4 +418,85 @@ async def update_profile(
         "education": current_user.education,
         "experience_level": current_user.experience_level,
         "career_interest": current_user.career_interest
+    }
+
+@app.get("/recommendations")
+async def get_recommendations(
+    current_user: models.User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    # 1. Fetch all jobs
+    result = await db.execute(
+        select(models.Job).order_by(models.Job.job_id)
+    )
+    jobs = result.scalars().all()
+
+    job_list = []
+
+    # 2. Fetch skills required for each job
+    for job in jobs:
+        skill_result = await db.execute(
+            select(models.JobSkill, models.Skill)
+            .join(
+                models.Skill,
+                models.JobSkill.skill_id == models.Skill.skill_id
+            )
+            .where(models.JobSkill.job_id == job.job_id)
+        )
+
+        job_skills = skill_result.all()
+
+        job_list.append({
+            "job_id": job.job_id,
+            "title": job.title,
+            "description": job.description,
+            "skills": [
+                {
+                    "skill_name": skill.skill_name,
+                    "requirement_type": job_skill.requirement_type,
+                    "importance": job_skill.importance
+                }
+                for job_skill, skill in job_skills
+            ]
+        })
+
+    # 3. Fetch the logged-in user's skills
+    result = await db.execute(
+        select(models.UserSkill, models.Skill)
+        .join(
+            models.Skill,
+            models.UserSkill.skill_id == models.Skill.skill_id
+        )
+        .where(
+            models.UserSkill.user_id == current_user.user_id
+        )
+    )
+
+    user_skill_records = result.all()
+
+    user_skills = [
+        {
+            "skill_name": skill.skill_name,
+            "proficiency": user_skill.proficiency
+        }
+        for user_skill, skill in user_skill_records
+    ]
+
+    # 4. Prepare the student's profile
+    profile = {
+        "education": current_user.education or "",
+        "career_interest": current_user.career_interest or "",
+        "experience_level": current_user.experience_level or ""
+    }
+
+    # 5. Generate ranked recommendations
+    recommendations = generate_recommendations(
+        profile,
+        user_skills,
+        job_list
+    )
+
+    return {
+        "total_jobs": len(recommendations),
+        "recommendations": recommendations
     }

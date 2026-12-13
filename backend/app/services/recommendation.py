@@ -119,6 +119,24 @@ def calculate_skill_coverage(user_skills, job):
     }
 
 
+def calculate_match_score(text_similarity, skill_coverage):
+    """
+    Calculate the final job match score out of 100.
+    Text similarity weight: 30%
+    Skill coverage weight: 70%
+    """
+
+    text_score = text_similarity * 100
+    skill_score = skill_coverage * 100
+
+    match_score = (
+        (0.30 * text_score) +
+        (0.70 * skill_score)
+    )
+
+    return round(match_score, 2)
+
+
 def generate_recommendations(profile, user_skills, jobs):
     """
     Calculate text similarity and skill coverage for every job.
@@ -149,8 +167,16 @@ def generate_recommendations(profile, user_skills, jobs):
             "skill_coverage": round(
                 skill_result["coverage"], 4
             ),
+            "match_score": calculate_match_score(
+              similarity_scores[index],
+              skill_result["coverage"]
+            ),
             "matched_skills": skill_result["matched_skills"],
             "missing_skills": skill_result["missing_skills"]
         })
 
+    recommendations.sort(
+      key=lambda job: job["match_score"],
+      reverse=True
+    )
     return recommendations

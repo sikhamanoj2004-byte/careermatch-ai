@@ -37,6 +37,7 @@ results = generate_recommendations(
 for job in results:
     print("\nJob:", job["title"])
     print("Text Similarity:", job["text_similarity"])
+    print("Final Match Score:", job["match_score"], "%")
     print("Skill Coverage:", job["skill_coverage"])
     print("Matched Skills:", job["matched_skills"])
     print("Missing Skills:", job["missing_skills"])
