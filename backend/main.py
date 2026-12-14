@@ -21,6 +21,9 @@ from backend.app.services.recommendation import (
     generate_recommendations,
     analyze_skill_gap
 )
+from backend.app.services.learning_recommendation import (
+    generate_learning_recommendations
+)
 app = FastAPI()
 
 @app.on_event("startup")
@@ -573,3 +576,55 @@ async def get_job_skill_gap(
 
     # 6. Return report
     return skill_gap
+
+@app.get("/jobs/{job_id}/learning-resources")
+async def get_job_learning_resources(
+    job_id: int,
+    current_user: models.User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    # 1. Get the skill-gap report
+    skill_gap = await get_job_skill_gap(
+        job_id=job_id,
+        current_user=current_user,
+        db=db
+    )
+
+    # 2. Fetch all learning resources from database
+    result = await db.execute(
+        select(
+            models.LearningResource,
+            models.Skill
+        )
+        .join(
+            models.Skill,
+            models.LearningResource.skill_id == models.Skill.skill_id
+        )
+    )
+
+    resource_records = result.all()
+
+    # 3. Prepare resources for recommendation function
+    resources = [
+        {
+            "skill_name": skill.skill_name,
+            "title": resource.title,
+            "provider": resource.provider,
+            "url": resource.url,
+            "resource_type": resource.resource_type
+        }
+        for resource, skill in resource_records
+    ]
+
+    # 4. Generate prioritized learning recommendations
+    recommendations = generate_learning_recommendations(
+        skill_gap,
+        resources
+    )
+
+    # 5. Return learning plan
+    return {
+        "job_title": skill_gap["job_title"],
+        "total_learning_resources": len(recommendations),
+        "learning_recommendations": recommendations
+    }

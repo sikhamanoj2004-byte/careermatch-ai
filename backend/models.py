@@ -111,3 +111,30 @@ class JobSkill(Base):
     importance: Mapped[int] = mapped_column(
         Integer, nullable=False, default=1
     )      
+# Learning Resources table
+class LearningResource(Base):
+    __tablename__ = "learning_resources"
+
+    resource_id: Mapped[int] = mapped_column(
+        Integer, primary_key=True, index=True
+    )
+
+    skill_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("skills.skill_id"), nullable=False
+    )
+
+    title: Mapped[str] = mapped_column(
+        String(200), nullable=False
+    )
+
+    provider: Mapped[str] = mapped_column(
+        String(100), nullable=False
+    )
+
+    url: Mapped[str] = mapped_column(
+        String(500), nullable=False
+    )
+
+    resource_type: Mapped[str] = mapped_column(
+        String(50), nullable=False
+    )    

@@ -1,0 +1,73 @@
+
+[
+  {
+    "skill_name": "Python",
+    "title": "Python Tutorial",
+    "provider": "W3Schools",
+    "url": "https://www.w3schools.com/python/",
+    "resource_type": "Tutorial"
+  },
+  {
+    "skill_name": "SQL",
+    "title": "SQL Tutorial",
+    "provider": "W3Schools",
+    "url": "https://www.w3schools.com/sql/",
+    "resource_type": "Tutorial"
+  },
+  {
+    "skill_name": "FastAPI",
+    "title": "FastAPI Documentation",
+    "provider": "FastAPI",
+    "url": "https://fastapi.tiangolo.com/tutorial/",
+    "resource_type": "Documentation"
+  },
+  {
+    "skill_name": "Git",
+    "title": "Git Documentation",
+    "provider": "Git",
+    "url": "https://git-scm.com/doc",
+    "resource_type": "Documentation"
+  },
+  {
+    "skill_name": "React",
+    "title": "React Learn",
+    "provider": "React",
+    "url": "https://react.dev/learn",
+    "resource_type": "Documentation"
+  },
+  {
+    "skill_name": "JavaScript",
+    "title": "JavaScript Guide",
+    "provider": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    "resource_type": "Documentation"
+  },
+  {
+    "skill_name": "HTML",
+    "title": "HTML Tutorial",
+    "provider": "W3Schools",
+    "url": "https://www.w3schools.com/html/",
+    "resource_type": "Tutorial"
+  },
+  {
+    "skill_name": "CSS",
+    "title": "CSS Tutorial",
+    "provider": "W3Schools",
+    "url": "https://www.w3schools.com/css/",
+    "resource_type": "Tutorial"
+  },
+  {
+    "skill_name": "Pandas",
+    "title": "Getting Started with Pandas",
+    "provider": "Pandas",
+    "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+    "resource_type": "Documentation"
+  },
+  {
+    "skill_name": "NumPy",
+    "title": "NumPy Quickstart",
+    "provider": "NumPy",
+    "url": "https://numpy.org/doc/stable/user/quickstart.html",
+    "resource_type": "Documentation"
+  }
+]
