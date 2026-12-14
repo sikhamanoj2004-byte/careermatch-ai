@@ -17,7 +17,10 @@ from backend.security import (
 )
 from backend.auth import get_current_user
 from backend.skill_utils import normalize_skill
-from backend.app.services.recommendation import generate_recommendations
+from backend.app.services.recommendation import (
+    generate_recommendations,
+    analyze_skill_gap
+)
 app = FastAPI()
 
 @app.on_event("startup")
@@ -500,3 +503,73 @@ async def get_recommendations(
         "total_jobs": len(recommendations),
         "recommendations": recommendations
     }
+
+@app.get("/jobs/{job_id}/skill-gap")
+async def get_job_skill_gap(
+    job_id: int,
+    current_user: models.User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    # 1. Fetch selected job
+    result = await db.execute(
+        select(models.Job).where(models.Job.job_id == job_id)
+    )
+    job = result.scalar_one_or_none()
+
+    if job is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Job not found"
+        )
+
+    # 2. Fetch job skills
+    skill_result = await db.execute(
+        select(models.JobSkill, models.Skill)
+        .join(
+            models.Skill,
+            models.JobSkill.skill_id == models.Skill.skill_id
+        )
+        .where(models.JobSkill.job_id == job_id)
+    )
+
+    job_skill_records = skill_result.all()
+
+    job_skills = [
+        {
+            "skill_name": skill.skill_name,
+            "requirement_type": job_skill.requirement_type,
+            "importance": job_skill.importance
+        }
+        for job_skill, skill in job_skill_records
+    ]
+
+    # 3. Fetch logged-in user's skills
+    user_result = await db.execute(
+        select(models.UserSkill, models.Skill)
+        .join(
+            models.Skill,
+            models.UserSkill.skill_id == models.Skill.skill_id
+        )
+        .where(
+            models.UserSkill.user_id == current_user.user_id
+        )
+    )
+
+    user_skill_records = user_result.all()
+
+    user_skills = [
+        {"skill_name": skill.skill_name}
+        for user_skill, skill in user_skill_records
+    ]
+
+    # 4. Prepare selected job data
+    job_data = {
+        "title": job.title,
+        "skills": job_skills
+    }
+
+    # 5. Analyze skill gaps
+    skill_gap = analyze_skill_gap(user_skills, job_data)
+
+    # 6. Return report
+    return skill_gap

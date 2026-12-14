@@ -180,3 +180,38 @@ def generate_recommendations(profile, user_skills, jobs):
       reverse=True
     )
     return recommendations
+def analyze_skill_gap(user_skills, job):
+    """
+    Compare a user's skills with the skills required for one job.
+    Separate required and preferred skills.
+    """
+
+    user_skill_names = {
+        skill["skill_name"].strip().lower()
+        for skill in user_skills
+    }
+
+    matched_required = []
+    missing_required = []
+    missing_preferred = []
+
+    for skill in job["skills"]:
+        skill_name = skill["skill_name"]
+        requirement_type = skill["requirement_type"].lower()
+
+        if requirement_type == "required":
+            if skill_name.strip().lower() in user_skill_names:
+                matched_required.append(skill_name)
+            else:
+                missing_required.append(skill_name)
+
+        elif requirement_type == "preferred":
+            if skill_name.strip().lower() not in user_skill_names:
+                missing_preferred.append(skill_name)
+
+    return {
+        "job_title": job["title"],
+        "matched_required_skills": matched_required,
+        "missing_required_skills": missing_required,
+        "missing_preferred_skills": missing_preferred
+    }
